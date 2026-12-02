@@ -5,10 +5,11 @@ Projeto da disciplina de Álgebra Linear, curso de Engenharia de Software, UNICA
 
 Um cubo mágico 3D que funciona só com vetores e matrizes, sem biblioteca 3D. Cada peça é um vetor, cada giro é uma matriz de rotação e o desenho na tela é uma projeção em perspectiva.
 
-Integrantes
+Integrantes:
 Gabriel Lenardy
 José Clementino
-Enzo Makenz
+Enzo Makenzy
+
 Por que um cubo?
 
 Álgebra linear costuma ficar no quadro. No cubo, cada conceito vira algo que dá para ver e mexer: se a conta estiver errada, o cubo quebra na hora.

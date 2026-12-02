@@ -33,7 +33,8 @@ function build(){cubies=[];
 build();
 
 const C=$('cv'),ctx=C.getContext('2d'),stage=$('stage');
-let yaw=-0.62,pitch=0.5;const D=9;
+const DEFAULT_YAW=-0.62,DEFAULT_PITCH=0.5;
+let yaw=DEFAULT_YAW,pitch=DEFAULT_PITCH;const D=9;
 let queue=[],cur=null,hist=[],count=0,scrambled=false,solving=false,t0=null,elapsed=0,timing=false;
 let SPD=1,lastInt=0,tIntro=Infinity;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -129,6 +130,7 @@ stage.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];lastInt=perf
 stage.addEventListener('pointermove',e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.01;pitch=Math.max(-1.45,Math.min(1.45,pitch+(e.clientY-drag[1])*.01));drag=[e.clientX,e.clientY];});
 const end=()=>{drag=null;lastInt=performance.now();stage.style.cursor='grab';};
 stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);
+stage.addEventListener('dblclick',()=>{yaw=DEFAULT_YAW;pitch=DEFAULT_PITCH;lastInt=performance.now();msg('Câmera centralizada.');});
 
 $('moves').innerHTML=['U','D','R','L','F','B'].flatMap(f=>[false,true].map(p=>
   `<button class="mv" style="--c:${COL[f]}" data-f="${f}" data-p="${p?1:0}" title="${NAMES[f]} ${p?'anti-horário':'horário'}"><i></i>${f}${p?'′':''}</button>`)).join('');
@@ -167,7 +169,13 @@ addEventListener('keydown',e=>{
   const t=e.target.tagName;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo();flash('#bUndo');return;}
   if(e.ctrlKey||e.metaKey||e.altKey||t==='INPUT')return;
-  const a=actOf(combo(e));if(!a)return;
+  const c=combo(e);
+  let a=actOf(c);
+  if(!a){
+    if((c==='='||c==='Shift++')&&BIND.up==='+')a='up';
+    else if((c==='_'||c==='Shift+-')&&BIND.dn==='-')a='dn';
+  }
+  if(!a)return;
   if(t==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;
   e.preventDefault();
   if(a.startsWith('cam')){kc[a]=true;return;}
@@ -196,7 +204,7 @@ const disp=c=>c.replace('Shift+','⇧ ').replace(/Arrow\w+/,m=>AR[m]);
 const dlg=$('dlg');let capId=null;
 function renderCfg(){$('dL').innerHTML=ACT.map(a=>`<div><span>${a[1]}</span><button data-a="${a[0]}" class="${capId===a[0]?'cap':''}">${capId===a[0]?'Aperte…':disp(BIND[a[0]])}</button></div>`).join('');}
 function openCfg(){dlg.hidden=false;capId=null;renderCfg();$('dOk').focus();}
-function closeCfg(){dlg.hidden=true;capId=null;}
+function closeCfg(){dlg.hidden=true;capId=null;$('bGear').focus();}
 $('bGear').onclick=openCfg;$('dX').onclick=closeCfg;$('dOk').onclick=closeCfg;
 $('dR').onclick=()=>{BIND={...DEF};saveB();capId=null;renderCfg();};
 $('dL').addEventListener('click',e=>{const b=e.target.closest('button');if(b){capId=b.dataset.a;renderCfg();}});

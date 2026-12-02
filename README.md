@@ -29,7 +29,7 @@ Como usar
 
 Ao abrir, a página mostra 7 slides que explicam o projeto e ligam cada conceito ao código. Depois deles, o cubo se monta na tela.
 
-Girar a câmera: arraste o cubo com o mouse ou o dedo, ou use as setas.
+Girar a câmera: arraste o cubo com o mouse ou o dedo, ou use as setas. Dê um duplo clique no cubo para centralizar a câmera.
 Girar uma face: use os botões da barra de baixo ou o teclado.
 Embaralhar e Resolver: o Resolver aplica as inversas de todo o histórico, da última para a primeira.
 Velocidade: o controle deslizante vai de 0,25× a 8× e vale para giros, embaralhar e resolver.

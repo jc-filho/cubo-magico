@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cubo Mágico 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class='deck'>
+<div class="curtain" aria-hidden="true"><i style="background:#c41e3a"></i><i style="background:#0046ad"></i><i style="background:#009b48"></i><i style="background:#ffd500"></i><i style="background:#ff5800"></i></div>
+<div class="big" aria-hidden="true"><span>C</span><span>U</span><span>B</span><span>O</span></div>
+<div id="stage"><canvas id="cv"></canvas></div>
+<div class="dlg" id="dlg" hidden role="dialog" aria-modal="true" aria-labelledby="dT"><div class="dbox"><div class="dh"><h2 id="dT">Teclado</h2><button id="dX" aria-label="Fechar">×</button></div><p class="dn">Clique numa função e aperte a nova tecla. Se a tecla já estiver em uso, as duas funções trocam de lugar. Esc cancela.</p><div class="dl" id="dL"></div><div class="df"><button id="dR">Restaurar padrão</button><button class="fill" id="dOk">Pronto</button></div></div></div>
+
+<div id='deck'><div class='pr' id='dPr'></div>
+<section class='sl' style='--s:#0046ad;--k:#fff'><div class='in'><div><h2>Álgebra linear que você pode girar</h2><p class='a' style='--d:6'>Um cubo mágico 3D feito só com vetores e matrizes, sem biblioteca 3D.</p><p class='rel a' style='--d:7'>UNICATÓLICA, Engenharia de Software<br>Projeto da disciplina de Álgebra Linear</p></div><div class='viz a' style='--d:3'><div class='sc3'><div class='c3'><i style='--t:rotateY(0deg);--c:#009b48'></i><i style='--t:rotateY(180deg);--c:#0046ad'></i><i style='--t:rotateY(90deg);--c:#c41e3a'></i><i style='--t:rotateY(-90deg);--c:#ff5800'></i><i style='--t:rotateX(90deg);--c:#f4f4f0'></i><i style='--t:rotateX(-90deg);--c:#ffd500'></i></div></div></div></div></section>
+<section class='sl' style='--s:#c41e3a;--k:#fff;--c:inset(0 0 0 100%)'><div class='in'><div><h2>Por que um cubo?</h2><p class='a' style='--d:5'>Álgebra linear costuma ficar no quadro. Aqui, cada conceito vira algo que dá para ver e mexer: se a conta estiver errada, o cubo quebra na hora.</p><p class='rel a' style='--d:6'><b>Na matéria:</b> vetores e matrizes aplicados a um problema real.<br><b>No projeto:</b> o cubo é o nosso laboratório.</p></div><div class='viz a' style='--d:3'><div class='nums'><div><b data-n='26'>0</b><span>peças</span></div><div><b data-n='54'>0</b><span>adesivos</span></div><div><b data-n='12'>0</b><span>giros</span></div></div><p>e 43 quintilhões de estados possíveis</p></div></div></section>
+<section class='sl' style='--s:#009b48;--k:#fff;--c:inset(100% 0 0 0)'><div class='in'><div><h2>Cada peça é um vetor</h2><p class='a' style='--d:5'>As 26 peças ficam em posições inteiras de uma grade 3×3×3 com centro na origem.</p><p class='rel a' style='--d:6'><b>Na matéria:</b> vetores no espaço R³.<br><b>No projeto:</b> p = (x, y, z), com x, y, z em {−1, 0, 1}.</p></div><div class='viz a' style='--d:2'><svg class='svg' viewBox='0 0 260 200'><g stroke='currentColor' stroke-width='3' fill='none' stroke-linecap='round'><path class='dr' pathLength='1' d='M130 120H240'/><path class='dr' pathLength='1' style='--d:1' d='M130 120V20'/><path class='dr' pathLength='1' style='--d:2' d='M130 120L60 180'/><path class='dr' pathLength='1' style='--d:4' stroke-width='7' d='M130 120L196 52'/></g><circle class='pt' cx='196' cy='52' r='9' fill='currentColor'/><g fill='currentColor' font-size='15' font-weight='700'><text x='240' y='140'>x</text><text x='138' y='24'>y</text><text x='50' y='196'>z</text><text x='206' y='46'>p</text></g></svg></div></div></section>
+<section class='sl' style='--s:#ff5800;--k:#111;--c:circle(0% at 50% 50%);--e:circle(150% at 50% 50%)'><div class='in'><div><h2>Girar é multiplicar</h2><p class='a' style='--d:5'>Um quarto de volta aplica uma matriz de rotação às 9 peças da camada.</p><p class='rel a' style='--d:6'><b>Na matéria:</b> matrizes de rotação e produto matriz-vetor.<br><b>No projeto:</b> p′ = R · p. Como cos 90° = 0 e sen 90° = ±1, R só tem 0, 1 e −1 e o cubo nunca perde precisão.</p></div><div class='viz a' style='--d:2'><div class='sq'></div><div class='mat'><span>0</span><span>−1</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>0</span><span>1</span></div><p>R, giro de 90° no eixo z</p></div></div></section>
+<section class='sl' style='--s:#ecebe6;--k:#111;--c:inset(0 100% 0 0)'><div class='in'><div><h2>Desfazer é inverter</h2><p class='a' style='--d:5'>Rotações são ortogonais, então a inversa é só a transposta. O botão Resolver desfaz o histórico ao contrário.</p><p class='rel a' style='--d:6'><b>Na matéria:</b> Rᵀ = R⁻¹, det(R) = 1, (AB)⁻¹ = B⁻¹A⁻¹ e a ordem do produto.<br><b>No projeto:</b> Resolver aplica as inversas de trás para frente. E R·U ≠ U·R: teste no cubo.</p></div><div class='viz a' style='--d:2'><div class='sq'></div><div class='mat'><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span><span>0</span><span>0</span><span>0</span><span>1</span></div><p>R · Rᵀ = I</p></div></div></section>
+<section class='sl' style='--s:#14151a;--k:#f1efe9;--c:inset(0 0 100% 0)'><div class='in'><div><h2>Da conta até a tela</h2><p class='a' style='--d:5'>A câmera é outra matriz, V = Rx(φ)·Ry(θ). O produto escalar descarta faces de costas e a projeção divide pela distância.</p><p class='rel a' style='--d:6'><b>Na matéria:</b> mudança de base, produto escalar e projeção.<br><b>No projeto:</b> arraste o cubo e você muda θ e φ. Longe fica menor: x_tela = f·x / (d − z).</p></div><div class='viz a' style='--d:2'><svg class='svg' viewBox='0 0 260 200'><g stroke='currentColor' stroke-width='3' fill='none' stroke-linecap='round'><path class='dr' pathLength='1' d='M20 100L240 30'/><path class='dr' pathLength='1' d='M20 100L240 170'/><path class='dr' pathLength='1' style='--d:2' stroke-width='7' d='M120 68V132'/><path class='dr' pathLength='1' style='--d:3' stroke-width='7' d='M240 30V170'/></g><circle class='pt' cx='20' cy='100' r='9' fill='currentColor'/><g fill='currentColor' font-size='14' font-weight='700'><text x='100' y='158'>tela</text><text x='196' y='196'>objeto</text></g></svg></div></div></section>
+<section class='sl' style='--s:#0a2a5e;--k:#fff;--c:circle(0% at 100% 100%);--e:circle(150% at 100% 100%)'><div class='in'><div><h2>Quem fez</h2><ul class='names'><li class='a' style='--d:3'>Gabriel Lenardy</li><li class='a' style='--d:4'>José Clementino</li><li class='a' style='--d:5'>Enzo Makenz</li></ul><p class='a' style='--d:6'>Projeto de Álgebra Linear, Engenharia de Software, UNICATÓLICA.</p><button id='dGo' class='a' style='--d:7'>Abrir o cubo</button><p class='a' style='--d:8;margin-top:14px'>Depois, o botão Sobre reabre estes slides e a engrenagem personaliza as teclas.</p></div><div class='viz a' style='--d:2'><svg class='gr' viewBox='0 0 24 24' fill='none' stroke='currentColor'><circle cx='12' cy='12' r='8.5' stroke-width='3' stroke-dasharray='3.5 3.5'/><circle cx='12' cy='12' r='5.5' stroke-width='2.4'/></svg></div></div></section>
+<div class='dk-nav'><button id='dSk'>Pular</button><span id='dN'></span><div><button id='dBk' aria-label='Anterior'>‹</button><button id='dNx' aria-label='Próximo'>›</button></div></div></div>
+
+<div class="ui">
+  <div class="top">
+    <div><div class="brand">Cubo Mágico 3D</div><span id="cap">Cada giro é uma matriz. Arraste para olhar de outro lado.</span></div>
+    <div class="st"><div><b id="sMoves">0</b><small>giros</small></div><div><b id="sTime">0:00</b><small>tempo</small></div></div>
+  </div>
+  <div class="mid">
+    <div class="rd">
+      <div class="n" id="mName">—</div>
+      <div class="mat" id="mR"></div>
+      <small id="mProp">p′ = R · p</small>
+    </div>
+      </div>
+  <div class="dock">
+    <div class="moves" id="moves"></div>
+    <div class="acts">
+      <button class="fill" id="bScr">Embaralhar</button>
+      <button id="bSol">Resolver</button>
+      <button id="bUndo">Desfazer</button>
+      <button id="bReset">Reiniciar</button>
+      <button id="bAbout">Sobre</button>
+      <button class="gear" id="bGear" aria-label="Personalizar teclado" title="Personalizar teclado"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button>
+    </div>
+    <label class="spd" for="spd">Velocidade <input type="range" id="spd" min="0.25" max="8" step="0.25" value="1"><output id="spdOut">1×</output></label>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

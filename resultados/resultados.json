@@ -1,0 +1,272 @@
+{
+  "data": "2026-12-02T19:00:18.582Z",
+  "node": "v22.23.5",
+  "matrizes": [
+    {
+      "giro": "U",
+      "R": [
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ]
+      ],
+      "det": 1,
+      "ortogonal": true,
+      "R4_identidade": true
+    },
+    {
+      "giro": "D",
+      "R": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ]
+      ],
+      "det": 1,
+      "ortogonal": true,
+      "R4_identidade": true
+    },
+    {
+      "giro": "R",
+      "R": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          -1,
+          0
+        ]
+      ],
+      "det": 1,
+      "ortogonal": true,
+      "R4_identidade": true
+    },
+    {
+      "giro": "L",
+      "R": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          -1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "det": 1,
+      "ortogonal": true,
+      "R4_identidade": true
+    },
+    {
+      "giro": "F",
+      "R": [
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          -1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "det": 1,
+      "ortogonal": true,
+      "R4_identidade": true
+    },
+    {
+      "giro": "B",
+      "R": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "det": 1,
+      "ortogonal": true,
+      "R4_identidade": true
+    }
+  ],
+  "exemplo": {
+    "Rz": [
+      [
+        0,
+        -1,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "p": [
+      1,
+      1,
+      0
+    ],
+    "p_linha": [
+      -1,
+      1,
+      0
+    ],
+    "inversa_volta": [
+      1,
+      1,
+      0
+    ],
+    "norma2_antes": 2,
+    "norma2_depois": 2
+  },
+  "retorno": [
+    {
+      "face": "U",
+      "inverso": true,
+      "quatro": true,
+      "pecas_movidas": 8
+    },
+    {
+      "face": "D",
+      "inverso": true,
+      "quatro": true,
+      "pecas_movidas": 8
+    },
+    {
+      "face": "R",
+      "inverso": true,
+      "quatro": true,
+      "pecas_movidas": 8
+    },
+    {
+      "face": "L",
+      "inverso": true,
+      "quatro": true,
+      "pecas_movidas": 8
+    },
+    {
+      "face": "F",
+      "inverso": true,
+      "quatro": true,
+      "pecas_movidas": 8
+    },
+    {
+      "face": "B",
+      "inverso": true,
+      "quatro": true,
+      "pecas_movidas": 8
+    }
+  ],
+  "ordem": [
+    {
+      "A": "R U",
+      "B": "U R",
+      "diferentes": 7
+    },
+    {
+      "A": "F R",
+      "B": "R F",
+      "diferentes": 7
+    },
+    {
+      "A": "U D",
+      "B": "D U",
+      "diferentes": 0
+    },
+    {
+      "A": "R L",
+      "B": "L R",
+      "diferentes": 0
+    }
+  ],
+  "periodo": [
+    {
+      "sequencia": "R",
+      "repeticoes": 4
+    },
+    {
+      "sequencia": "R U",
+      "repeticoes": 105
+    },
+    {
+      "sequencia": "R U R' U'",
+      "repeticoes": 6
+    },
+    {
+      "sequencia": "R R U U",
+      "repeticoes": 6
+    }
+  ],
+  "embaralhar_resolver": {
+    "testes": 1000,
+    "giros_por_embaralhamento": 22,
+    "embaralhados_diferentes_do_inicio": 1000,
+    "media_pecas_fora_do_lugar": 19.1,
+    "resolvidos": 1000,
+    "taxa": "100%",
+    "distancia_preservada": true
+  },
+  "desempenho": {
+    "giros": 200000,
+    "tempo_ms": 1511.9,
+    "microssegundos_por_giro": 7.56
+  }
+}

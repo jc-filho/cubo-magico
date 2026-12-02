@@ -1,6 +1,6 @@
 # Resultados dos testes numéricos
 
-Gerado em 2026-12-02T19:00:18.582Z com Node v22.23.5.
+Gerado em 2026-12-02T22:15:50.460Z com Node v24.18.0.
 
 ## 1. Propriedades das matrizes de giro
 
@@ -58,4 +58,9 @@ Faces opostas (U e D, R e L) giram em torno do mesmo eixo e não compartilham pe
 
 ## 7. Desempenho
 
-200000 giros em 1511.9 ms (7.56 µs por giro). O valor varia conforme o computador.
+200000 giros em 3733.8 ms (18.67 µs por giro). O valor varia conforme o computador.
+
+## 8. Inversa do produto e matriz da câmera
+
+- Regra (AB)⁻¹ = B⁻¹A⁻¹ verificada para 3 pares: sim.
+- Matriz da câmera V = Rx(φ)·Ry(θ): erro máximo de det(V) = 3.33e-16, erro máximo de VᵀV = I = 2.22e-16.

@@ -1,6 +1,6 @@
 {
-  "data": "2026-12-02T19:00:18.582Z",
-  "node": "v22.23.5",
+  "data": "2026-12-02T22:15:50.460Z",
+  "node": "v24.18.0",
   "matrizes": [
     {
       "giro": "U",
@@ -266,7 +266,26 @@
   },
   "desempenho": {
     "giros": 200000,
-    "tempo_ms": 1511.9,
-    "microssegundos_por_giro": 7.56
+    "tempo_ms": 3733.8,
+    "microssegundos_por_giro": 18.67
+  },
+  "inversa_produto": [
+    {
+      "par": "R U",
+      "ok": true
+    },
+    {
+      "par": "F R",
+      "ok": true
+    },
+    {
+      "par": "U B",
+      "ok": true
+    }
+  ],
+  "camera": {
+    "max_erro_det": 3.33e-16,
+    "max_erro_ortogonalidade": 2.22e-16,
+    "ok": true
   }
 }

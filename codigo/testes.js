@@ -148,12 +148,37 @@ const t0 = process.hrtime.bigint(); aplicar(c, giros); const ms = Number(process
 out.desempenho = { giros: M, tempo_ms: +ms.toFixed(1), microssegundos_por_giro: +(1000 * ms / M).toFixed(2) };
 md.push('', '## 7. Desempenho', '', `${M} giros em ${ms.toFixed(1)} ms (${out.desempenho.microssegundos_por_giro} µs por giro). O valor varia conforme o computador.`);
 
+// 8. Inversa do produto (AB)^-1 = B^-1 A^-1 e matriz da câmera V = Rx(phi)·Ry(theta)
+out.inversa_produto = [];
+for (const [x, y] of [['R', 'U'], ['F', 'R'], ['U', 'B']]) {
+  const A = matrizDoGiro(x, false), B = matrizDoGiro(y, false);
+  const AB = mul(A, B), invAB = mul(tr(B), tr(A));
+  const okInv = igual(rnd(mul(AB, invAB)), I3()) && igual(rnd(tr(AB)), invAB);
+  out.inversa_produto.push({ par: `${x} ${y}`, ok: okInv });
+}
+const maxErr = (A, B) => Math.max(...A.flat().map((v, i) => Math.abs(v - B.flat()[i])));
+let maxDetErr = 0, maxOrtErr = 0;
+for (const [phi, theta] of [[-0.62, 0.5], [1.1, -0.8], [0, 0], [1.45, 2.3]]) {
+  const V = mul(rot(0, phi), rot(1, theta));
+  maxDetErr = Math.max(maxDetErr, Math.abs(det(V) - 1));
+  maxOrtErr = Math.max(maxOrtErr, maxErr(mul(tr(V), V), I3()));
+}
+const camOk = maxDetErr < 1e-12 && maxOrtErr < 1e-12;
+out.camera = { max_erro_det: +maxDetErr.toExponential(2), max_erro_ortogonalidade: +maxOrtErr.toExponential(2), ok: camOk };
+md.push('', '## 8. Inversa do produto e matriz da câmera', '',
+  `- Regra (AB)⁻¹ = B⁻¹A⁻¹ verificada para ${out.inversa_produto.length} pares: ${out.inversa_produto.every(x => x.ok) ? 'sim' : 'não'}.`,
+  `- Matriz da câmera V = Rx(φ)·Ry(θ): erro máximo de det(V) = ${out.camera.max_erro_det}, erro máximo de VᵀV = I = ${out.camera.max_erro_ortogonalidade}.`);
+
 /* ---------- Saída ---------- */
 const dir = path.join(__dirname, '..', 'resultados');
 fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(path.join(dir, 'resultados.json'), JSON.stringify(out, null, 2));
 fs.writeFileSync(path.join(dir, 'resultados.md'), md.join('\n') + '\n');
 console.log(md.join('\n'));
-const tudoOk = out.matrizes.every(m => m.det === 1 && m.ortogonal && m.R4_identidade) && out.retorno.every(r => r.inverso && r.quatro) && ok === N;
+const ordemOk = out.ordem[0].diferentes > 0 && out.ordem[1].diferentes > 0 && out.ordem[2].diferentes === 0 && out.ordem[3].diferentes === 0;
+const tudoOk = out.matrizes.every(m => m.det === 1 && m.ortogonal && m.R4_identidade)
+  && out.retorno.every(r => r.inverso && r.quatro && r.pecas_movidas === 8)
+  && ordemOk && normaOk && distintos === N && ok === N
+  && out.inversa_produto.every(x => x.ok) && camOk;
 console.log('\n' + (tudoOk ? 'TODOS OS TESTES PASSARAM' : 'ALGUM TESTE FALHOU'));
 process.exit(tudoOk ? 0 : 1);

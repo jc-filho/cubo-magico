@@ -34,7 +34,7 @@ build();
 
 const C=$('cv'),ctx=C.getContext('2d'),stage=$('stage');
 let yaw=-0.62,pitch=0.5;const D=9;
-let queue=[],cur=null,hist=[],count=0,scrambled=false,t0=null,elapsed=0,timing=false;
+let queue=[],cur=null,hist=[],count=0,scrambled=false,solving=false,t0=null,elapsed=0,timing=false;
 let SPD=1,lastInt=0,tIntro=Infinity;
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -50,14 +50,14 @@ function startNext(now){
   cur={...m,ai,L,q,t0:now,dur:(m.fast?130:260)/SPD};
   if(m.rec)hist.push({f:m.f,prime:m.prime});
   if(m.user&&scrambled&&!timing&&!solved()){timing=true;t0=performance.now()-elapsed;}
-  count++;bg(m.f);showMove(cur);
+  count++;bg(m.f);showMove(cur);syncButtons();
 }
 function commit(){
   const R=rnd(rot(cur.ai,cur.q*Math.PI/2));
   for(const c of cubies)if(c.p[cur.ai]===cur.L){c.p=mv(R,c.p).map(Math.round);c.O=rnd(mul(R,c.O));}
   cur=null;
-  if(!queue.length&&solved()){if(timing){timing=false;msg('Resolvido! O cubo voltou ao ponto de partida.');}scrambled=false;}
-  stats();
+  if(!queue.length&&solved()){if(timing||solving){timing=false;solving=false;msg('Resolvido! O cubo voltou ao ponto de partida.');}scrambled=false;}
+  stats();syncButtons();
 }
 
 /* ---------- Leitura da matriz ---------- */
@@ -135,17 +135,26 @@ $('moves').innerHTML=['U','D','R','L','F','B'].flatMap(f=>[false,true].map(p=>
 $('moves').addEventListener('click',e=>{const b=e.target.closest('button');if(b)enqueue(b.dataset.f,b.dataset.p==='1',{user:true});});
 
 const idle=()=>!cur&&!queue.length;
+function syncButtons(){
+  const ready=idle();
+  $('bScr').disabled=!ready;
+  $('bSol').disabled=!ready||!hist.length;
+  $('bUndo').disabled=!ready||!hist.length;
+}
 function scramble(){
   if(!idle())return;
   let last='';for(let i=0;i<22;i++){let f;do f='UDRLFB'[Math.floor(Math.random()*6)];while(f===last);last=f;enqueue(f,Math.random()<.5,{fast:true});}
-  scrambled=true;timing=false;elapsed=0;msg('22 giros aleatórios. O tempo conta a partir do seu primeiro giro.');}
+  scrambled=true;solving=false;timing=false;elapsed=0;syncButtons();msg('22 giros aleatórios. O tempo conta a partir do seu primeiro giro.');}
 function solve(){
   if(!idle())return;
   if(!hist.length){msg('Já está resolvido.');return;}
   const inv=hist.slice().reverse();hist=[];inv.forEach(h=>enqueue(h.f,!h.prime,{fast:true,rec:false}));
-  timing=false;msg(`Aplicando ${inv.length} matrizes inversas, da última para a primeira.`);}
-function undo(){if(!idle()||!hist.length)return;const h=hist.pop();enqueue(h.f,!h.prime,{rec:false});}
-function reset(){queue=[];cur=null;build();hist=[];count=0;scrambled=false;timing=false;elapsed=0;bg('N');stats();msg('Cubo reiniciado.');}
+  solving=true;timing=false;syncButtons();msg(`Aplicando ${inv.length} matrizes inversas, da última para a primeira.`);}
+function undo(){if(!idle()||!hist.length)return;const h=hist.pop();enqueue(h.f,!h.prime,{rec:false});syncButtons();}
+function reset(){
+  queue=[];cur=null;build();hist=[];count=0;scrambled=false;solving=false;timing=false;elapsed=0;bg('N');
+  $('mName').textContent='—';$('mR').innerHTML=matH(I3());$('mProp').textContent='p′ = R · p';
+  stats();syncButtons();msg('Cubo reiniciado.');}
 $('bScr').onclick=scramble;$('bSol').onclick=solve;$('bUndo').onclick=undo;$('bReset').onclick=reset;
 
 function setSpd(v){SPD=Math.max(.25,Math.min(8,v));$('spd').value=SPD;$('spdOut').textContent=SPD+'×';}
@@ -232,7 +241,7 @@ let wl=0;dk.addEventListener('wheel',e=>{const n=Date.now();if(n-wl<1000||Math.a
 setTimeout(()=>slide(0,true),700);
 
 $('mR').innerHTML=matH(I3());
-bg('N');stats();
+bg('N');stats();syncButtons();
 setTimeout(()=>document.documentElement.classList.add('go'),250);
 requestAnimationFrame(frame);
 }
